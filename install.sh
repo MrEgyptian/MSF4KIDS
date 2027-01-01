@@ -104,12 +104,8 @@ export CPPFLAGS="-I$PREFIX/include/libxml2 -I$PREFIX/include"
 export LDFLAGS="-L$PREFIX/lib"
 gem install bundler
 bundle config set build.nokogiri --use-system-libraries
-#GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; | head -n 1)
-GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; -quit)
-NOKO_VER=$(grep -m1 -oE 'nokogiri \([0-9.]+\)' Gemfile.lock | grep -oE '[0-9.]+')
-CPATH="$GUMBO_INC"
-C_INCLUDE_PATH="$(find "$PREFIX/lib/ruby/gems" -type d -path "*/nokogiri-$NOKO_VER/*/gumbo-parser/src" 2>/dev/null | head -n1)"
-gem install nokogiri -v "$NOKO_VER" --platform=ruby -- --use-system-libraries
+CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/tmp/aarch64-unknown-linux-android/ports/libgumbo/1.0.0-nokogiri/gumbo-parser"
+gem install nokogiri -v 1.19.7 --platform=ruby -- --use-system-libraries
 #bundle update
 bundle install
 success 'Metasploit installed'
