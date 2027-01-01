@@ -134,6 +134,10 @@ case $input in
  echo $PWD
  exit
  ;;
+ 3|'add to path'|'Add to path')
+ add_pwd_to_path
+ ;;
+ 
  *)
  echo -e $r 'Wrong input "'$m$input$r'"'
  ;;
