@@ -132,7 +132,7 @@ case $input in
  exit
  ;;
  3|'exit'|'Exit'|'Quit'|'q'|'bye')
- echo $PWD
+ echo -e $g 'Bye Bye ^_^'
  exit
  ;;
  2|'add to path'|'Add to path')
