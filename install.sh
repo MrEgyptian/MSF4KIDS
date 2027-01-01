@@ -2,7 +2,7 @@
 # Ver: 0.1
 # By : @MrEgyptian
 # GitHub :Github.com/MrEgyptian
-# Website : https://www.MrEgyptian.codes
+# Website : https://www.MrEgyptian.com
 # Contact : Me@MrEgyptian.com
 
 # Proudly written in nano :)
