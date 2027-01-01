@@ -107,6 +107,7 @@ bundle config set build.nokogiri --use-system-libraries
 GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; -quit)
 NOKO_VER=$(grep -m1 -oE 'nokogiri \([0-9.]+\)' Gemfile.lock | grep -oE '[0-9.]+')
 CPATH="$GUMBO_INC"
+C_INCLUDE_PATH="$(find "$PREFIX/lib/ruby/gems" -type d -path "*/nokogiri-$NOKO_VER/*/gumbo-parser/src" 2>/dev/null | head -n1)"
 gem install nokogiri -v "$NOKO_VER" --platform=ruby -- --use-system-libraries
 bundle update
 bundle install
