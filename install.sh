@@ -11,7 +11,7 @@ g='\x1b[92m' #For green Color
 y='\x1b[93m' #For yellow Color
 b='\x1b[94m' #For blue Color
 m='\x1b[95m' #For blue Color
-$RESET='\x1b[0m'
+RESET='\x1b[0m'
 port='4444'  #NetWork Port
 banner(){ 
 #Defining banner function
