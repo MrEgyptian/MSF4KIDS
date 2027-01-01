@@ -11,6 +11,7 @@ g='\x1b[92m' #For green Color
 y='\x1b[93m' #For yellow Color
 b='\x1b[94m' #For blue Color
 m='\x1b[95m' #For blue Color
+$RESET='\x1b[0m'
 port='4444'  #NetWork Port
 banner(){ 
 #Defining banner function
@@ -18,10 +19,10 @@ banner='ChtbMTs5Mm0gIF9fICBfXyBfX18gX19fG1s5MW0gICAg4paE4paEIBtbOTRtICBfICBfX18g
 echo $banner|base64 -d #Decoding the banner from base64 format
 }
 proc(){
-echo -e $b $@
+echo -e $b $@ $RESET
 }
 success(){
-echo -e $g $@
+echo -e $g $@ $RESET
 }
 update_sources(){
 proc 'Updating sources..'
@@ -46,7 +47,7 @@ success 'Dependencies installed'
 }
 add_pwd_to_path(){
 export PATH=$PWD:$PATH
-echo 'export PATH=$PWD:$PATH'>>~/.bashrc
+echo "export PATH=$PWD:$PATH" >> ~/.bashrc
 }
 install_pkg_config(){
 pkg install pkg-config binutils -y && gem install pkg-config #p
