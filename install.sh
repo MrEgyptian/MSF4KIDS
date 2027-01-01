@@ -104,7 +104,8 @@ export CPPFLAGS="-I$PREFIX/include/libxml2 -I$PREFIX/include"
 export LDFLAGS="-L$PREFIX/lib"
 gem install bundler
 bundle config set build.nokogiri --use-system-libraries
-CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/tmp/aarch64-unknown-linux-android/ports/libgumbo/1.0.0-nokogiri/gumbo-parser"
+CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/ports/aarch64-linux-android/libgumbo/1.0.0-nokogiri/include"
+export CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/ports/aarch64-linux-android/libgumbo/1.0.0-nokogiri/include"
 gem install nokogiri -v 1.19.7 --platform=ruby -- --use-system-libraries
 #bundle update
 bundle install
