@@ -65,6 +65,7 @@ msf_exists(){
       y|Y|yes|Yes )
         rm -rf metasploit-framework
         success "Old Metasploit framework removed."
+        git clone https://github.com/rapid7/metasploit-framework
         return 0
         ;;
       n|N|no|No )
