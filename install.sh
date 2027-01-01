@@ -19,25 +19,25 @@ banner='ChtbMTs5Mm0gIF9fICBfXyBfX18gX19fG1s5MW0gICAg4paE4paEIBtbOTRtICBfICBfX18g
 echo $banner|base64 -d #Decoding the banner from base64 format
 }
 proc(){
-echo -e $b $@ $RESET
+echo -e "[*] $b $@ $RESET"
 }
 success(){
-echo -e $g $@ $RESET
+echo -e "[+] $g $@ $RESET"
 }
 update_sources(){
 proc 'Updating sources..'
-pkg update -y
+pkg update -y >/dev/null 2>&1
 success 'Sources updated.'
 }
 install_unstable_repo(){
 proc 'Installing unstable-repo'
-pkg install unstable-repo -y
+pkg install unstable-repo -y >/dev/null 2>&1
 update_sources
 success 'Unstable repo installed'
 }
 install_termux_service(){
 proc 'Installing termux-service'
-pkg install termux-api -y
+pkg install termux-api -y >/dev/null 2>&1
 success 'termux-service installed'
 }
 install_deps(){
@@ -50,8 +50,8 @@ export PATH=$PWD:$PATH
 echo "export PATH=$PWD:$PATH" >> ~/.bashrc
 }
 install_pkg_config(){
-pkg install pkg-config binutils -y && gem install pkg-config #p
-pkg install gumbo-parser -y
+pkg install pkg-config binutils -y >/dev/null 2>&1 && gem install pkg-config #p
+pkg install gumbo-parser -y >/dev/null 2>&1
 }
 postgres_fixes(){
 mkdir -p $PREFIX/var/lib/postgresql
