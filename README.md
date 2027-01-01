@@ -9,6 +9,10 @@ installation of dependencies, PostgreSQL, and Metasploit Framework.
 > networks that you own or are explicitly authorized to test. Unauthorized
 > scanning or exploitation is illegal and may be harmful.
 
+## Screenshot
+
+![MSF4KIDS interactive menu running in Termux](screenshots/screenshot.jpg)
+
 ## Features
 
 - Interactive terminal menu
