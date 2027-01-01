@@ -61,7 +61,7 @@ pg_ctl -D /data/data/com.termux/files/usr/var/lib/postgresql -l logfile start
 }
 msf_exists(){
   while true; do
-    read -p "$(echo -e \"$b[*] $y Metasploit framework already exists. Do you want to remove it and re-download?  \(y/n\): $g )" choice
+    read -p "$(echo -e $b[*] $y Metasploit framework already exists. Do you want to remove it and re-download?  \(y/n\): $g )" choice
     case "$choice" in 
       y|Y|yes|Yes )
         rm -rf metasploit-framework
