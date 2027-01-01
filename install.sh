@@ -120,6 +120,7 @@ success 'GoodLuck ^_^'
 }
 options(){
 script_opts='Install metasploit\n'
+script_opts+='Add to PATH\n'
 #script_opts+='Install Extras \n' #not yet available
 script_opts+='Exit'
 echo -e $y
@@ -130,14 +131,20 @@ case $input in
  install_msf
  exit
  ;;
- 2|'exit'|'Exit'|'Quit'|'q'|'bye')
+ 3|'exit'|'Exit'|'Quit'|'q'|'bye')
  echo $PWD
  exit
  ;;
- 3|'add to path'|'Add to path')
+ 2|'add to path'|'Add to path')
+ if [ ! -d "metasploit-framework" ]; then
+   echo -e $r 'Metasploit framework is not installed yet. Please install it first.'
+   return 1
+ fi
+ cd metasploit-framework/
+ echo -e $g 'Adding '$PWD' to PATH'
  add_pwd_to_path
  ;;
- 
+
  *)
  echo -e $r 'Wrong input "'$m$input$r'"'
  ;;
