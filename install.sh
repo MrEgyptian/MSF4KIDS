@@ -42,7 +42,7 @@ success 'termux-service installed'
 }
 install_deps(){
 proc 'Installing ruby and build Dependencies'
-pkg install -y git autoconf build-essential ncurses-utils make clang libpcap ruby postgresql postgresql-static iconv libxslt  libxml2-utils openssh
+pkg install -y git autoconf build-essential ncurses-utils make clang libpcap ruby postgresql postgresql-static iconv libxslt  libxml2-utils openssh >/dev/null 2>&1
 success 'Dependencies installed'
 }
 add_pwd_to_path(){
