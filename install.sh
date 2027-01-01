@@ -11,6 +11,7 @@ g='\x1b[92m' #For green Color
 y='\x1b[93m' #For yellow Color
 b='\x1b[94m' #For blue Color
 m='\x1b[95m' #For blue Color
+$RESET='\x1b[0m'
 port='4444'  #NetWork Port
 banner(){ 
 #Defining banner function
@@ -18,10 +19,10 @@ banner='ChtbMTs5Mm0gIF9fICBfXyBfX18gX19fG1s5MW0gICAg4paE4paEIBtbOTRtICBfICBfX18g
 echo $banner|base64 -d #Decoding the banner from base64 format
 }
 proc(){
-echo -e $b $@
+echo -e $b $@ $RESET
 }
 success(){
-echo -e $g $@
+echo -e $g $@ $RESET
 }
 update_sources(){
 proc 'Updating sources..'
@@ -41,12 +42,12 @@ success 'termux-service installed'
 }
 install_deps(){
 proc 'Installing ruby and build Dependencies'
-pkg install -y git autoconf build-essential libpcap ruby postgresql postgresql-static iconv libxml2-utils openssh
+pkg install -y git autoconf build-essential ncurses-utils make clang libpcap ruby postgresql postgresql-static iconv libxslt  libxml2-utils openssh
 success 'Dependencies installed'
 }
 add_pwd_to_path(){
 export PATH=$PWD:$PATH
-echo 'export PATH=$PWD:$PATH'>>~/.bashrc
+echo "export PATH=$PWD:$PATH" >> ~/.bashrc
 }
 install_pkg_config(){
 pkg install pkg-config binutils -y && gem install pkg-config #p
@@ -57,6 +58,24 @@ mkdir -p $PREFIX/var/lib/postgresql
 initdb $PREFIX/var/lib/postgresql
 
 pg_ctl -D /data/data/com.termux/files/usr/var/lib/postgresql -l logfile start
+}
+msf_exists(){
+  while true; do
+    read -p "Metasploit framework already exists. Do you want to remove it and re-download? (y/n): " choice
+    case "$choice" in 
+      y|Y|yes|Yes )
+        rm -rf metasploit-framework
+        success "Old Metasploit framework removed."
+        git clone https://github.com/rapid7/metasploit-framework --depth=1
+        return 0
+        ;;
+      n|N|no|No )
+        proc "Keeping existing Metasploit framework."
+        return 1
+        ;;
+      * ) echo "Invalid choice. Please enter 'y' or 'n'.";;
+    esac
+  done
 }
 install_msf(){
 #Defining Metasploit installer script
@@ -74,12 +93,22 @@ proc 'Getting PostgreSQL ready ...'
 postgres_fixes
 success 'PostgreSQL is now ready'
 proc 'Downloading metasploit..'
-git clone https://github.com/rapid7/metasploit-framework
-success 'Metasploit Downloaded'
+if [ -d "metasploit-framework" ]; then
+  msf_exists
+ else
+  git clone https://github.com/rapid7/metasploit-framework --depth=1
+
+fi
 cd metasploit-framework
 proc 'Installing metasploit framework'
+export CPPFLAGS="-I$PREFIX/include/libxml2 -I$PREFIX/include"
+export LDFLAGS="-L$PREFIX/lib"
 gem install bundler
-bundle update
+bundle config set build.nokogiri --use-system-libraries
+CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/ports/aarch64-linux-android/libgumbo/1.0.0-nokogiri/include"
+export CPATH="/data/data/com.termux/files/usr/lib/ruby/gems/3.4.0/gems/nokogiri-1.19.7/ext/nokogiri/ports/aarch64-linux-android/libgumbo/1.0.0-nokogiri/include"
+gem install nokogiri -v 1.19.7 --platform=ruby -- --use-system-libraries
+#bundle update
 bundle install
 success 'Metasploit installed'
 proc 'adding MSF to PATH..'
@@ -87,7 +116,7 @@ add_pwd_to_path
 #./msfdb init
 success 'now you should initialize webservice with' $y'./msfdb init'
 success 'you can run metasploit using '$y'./msfconsole'
-success 'GoodLuck ^^'
+success 'GoodLuck ^_^'
 }
 options(){
 script_opts='Install metasploit\n'
