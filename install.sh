@@ -65,7 +65,7 @@ msf_exists(){
       y|Y|yes|Yes )
         rm -rf metasploit-framework
         success "Old Metasploit framework removed."
-        git clone https://github.com/rapid7/metasploit-framework
+        git clone https://github.com/rapid7/metasploit-framework --depth=1
         return 0
         ;;
       n|N|no|No )
@@ -95,7 +95,7 @@ proc 'Downloading metasploit..'
 if [ -d "metasploit-framework" ]; then
   msf_exists
  else
-  git clone https://github.com/rapid7/metasploit-framework
+  git clone https://github.com/rapid7/metasploit-framework --depth=1
 
 fi
 cd metasploit-framework
@@ -114,7 +114,7 @@ add_pwd_to_path
 #./msfdb init
 success 'now you should initialize webservice with' $y'./msfdb init'
 success 'you can run metasploit using '$y'./msfconsole'
-success 'GoodLuck ^^'
+success 'GoodLuck ^_^'
 }
 options(){
 script_opts='Install metasploit\n'
