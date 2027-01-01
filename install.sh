@@ -141,8 +141,9 @@ case $input in
    return 1
  fi
  cd metasploit-framework/
- echo -e $g 'Adding '$PWD' to PATH'
  add_pwd_to_path
+ echo -e $g 'Added '$PWD' to PATH'
+ exit 0
  ;;
 
  *)
