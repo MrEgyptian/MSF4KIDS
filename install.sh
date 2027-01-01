@@ -99,7 +99,12 @@ if [ -d "metasploit-framework" ]; then
 fi
 cd metasploit-framework
 proc 'Installing metasploit framework'
+export CPPFLAGS="-I$PREFIX/include/libxml2 -I$PREFIX/include"
+export LDFLAGS="-L$PREFIX/lib"
 gem install bundler
+bundle config set build.nokogiri --use-system-libraries
+GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; | head -n 1)
+CPATH="$GUMBO_INC"
 bundle update
 bundle install
 success 'Metasploit installed'
