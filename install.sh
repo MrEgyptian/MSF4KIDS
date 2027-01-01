@@ -103,9 +103,11 @@ export CPPFLAGS="-I$PREFIX/include/libxml2 -I$PREFIX/include"
 export LDFLAGS="-L$PREFIX/lib"
 gem install bundler
 bundle config set build.nokogiri --use-system-libraries
-GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; | head -n 1)
+#GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; | head -n 1)
+GUMBO_INC=$(find "$PREFIX/lib/ruby/gems" -type f -name "nokogiri_gumbo.h" -exec dirname {} \; -quit)
 NOKO_VER=$(grep -m1 -oE 'nokogiri \([0-9.]+\)' Gemfile.lock | grep -oE '[0-9.]+')
-CPATH="$GUMBO_INC" gem install nokogiri -v "$NOKO_VER" --platform=ruby -- --use-system-libraries
+CPATH="$GUMBO_INC"
+gem install nokogiri -v "$NOKO_VER" --platform=ruby -- --use-system-libraries
 bundle update
 bundle install
 success 'Metasploit installed'
