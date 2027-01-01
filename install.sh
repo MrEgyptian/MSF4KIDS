@@ -41,7 +41,7 @@ success 'termux-service installed'
 }
 install_deps(){
 proc 'Installing ruby and build Dependencies'
-pkg install -y git autoconf build-essential libpcap ruby postgresql postgresql-static iconv libxml2-utils openssh
+pkg install -y git autoconf build-essential ncurses-utils make clang libpcap ruby postgresql postgresql-static iconv libxslt  libxml2-utils openssh
 success 'Dependencies installed'
 }
 add_pwd_to_path(){
@@ -57,6 +57,23 @@ mkdir -p $PREFIX/var/lib/postgresql
 initdb $PREFIX/var/lib/postgresql
 
 pg_ctl -D /data/data/com.termux/files/usr/var/lib/postgresql -l logfile start
+}
+msf_exists(){
+  while true; do
+    read -p "Metasploit framework already exists. Do you want to remove it and re-download? (y/n): " choice
+    case "$choice" in 
+      y|Y|yes|Yes )
+        rm -rf metasploit-framework
+        success "Old Metasploit framework removed."
+        return 0
+        ;;
+      n|N|no|No )
+        proc "Keeping existing Metasploit framework."
+        return 1
+        ;;
+      * ) echo "Invalid choice. Please enter 'y' or 'n'.";;
+    esac
+  done
 }
 install_msf(){
 #Defining Metasploit installer script
@@ -74,8 +91,12 @@ proc 'Getting PostgreSQL ready ...'
 postgres_fixes
 success 'PostgreSQL is now ready'
 proc 'Downloading metasploit..'
-git clone https://github.com/rapid7/metasploit-framework
-success 'Metasploit Downloaded'
+if [-d "metasploit-framework"]; then
+  msf_exists
+ else
+  git clone https://github.com/rapid7/metasploit-framework
+
+fi
 cd metasploit-framework
 proc 'Installing metasploit framework'
 gem install bundler
