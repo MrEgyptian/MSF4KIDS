@@ -91,7 +91,7 @@ proc 'Getting PostgreSQL ready ...'
 postgres_fixes
 success 'PostgreSQL is now ready'
 proc 'Downloading metasploit..'
-if [-d "metasploit-framework"]; then
+if [ -d "metasploit-framework" ]; then
   msf_exists
  else
   git clone https://github.com/rapid7/metasploit-framework
